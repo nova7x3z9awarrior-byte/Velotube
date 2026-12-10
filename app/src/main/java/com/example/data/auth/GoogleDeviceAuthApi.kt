@@ -22,7 +22,8 @@ data class OAuthClientConfig(
     get() =
       clientId.isNotBlank() &&
         !clientId.startsWith("YOUR_") &&
-        clientId.contains(".apps.googleusercontent.com")
+        clientId.contains(".apps.googleusercontent.com") &&
+        !clientSecret.isNullOrBlank()
 
   companion object {
     fun fromBuildConfig(): OAuthClientConfig =
@@ -142,8 +143,8 @@ class OkHttpGoogleDeviceAuthService(
           .add("client_id", config.clientId)
           .add("device_code", deviceCode)
           .add("grant_type", DEVICE_GRANT_TYPE)
-      config.clientSecret?.takeIf { it.isNotBlank() }?.let { formBuilder.add("client_secret", it) }
-
+      // Google requires client_secret when polling the TV / limited-input device token endpoint.
+      formBuilder.add("client_secret", requireNotNull(config.clientSecret))
       executeTokenRequest(formBuilder.build(), isRefresh = false)
     }
 
@@ -157,8 +158,8 @@ class OkHttpGoogleDeviceAuthService(
           .add("client_id", config.clientId)
           .add("refresh_token", refreshToken)
           .add("grant_type", "refresh_token")
-      config.clientSecret?.takeIf { it.isNotBlank() }?.let { formBuilder.add("client_secret", it) }
-
+      // The TV OAuth client secret is also required for its refresh-token request.
+      formBuilder.add("client_secret", requireNotNull(config.clientSecret))
       executeTokenRequest(formBuilder.build(), isRefresh = true)
     }
 
