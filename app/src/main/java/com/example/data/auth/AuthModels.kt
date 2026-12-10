@@ -31,7 +31,7 @@ sealed class AuthError(val title: String, val message: String, val isRecoverable
 
   class InvalidOAuthConfig(
     detail: String =
-      "Google OAuth Client ID is missing or invalid. Configure a 'TVs and Limited Input devices' Client ID in AI Studio Secrets (YOUTUBE_OAUTH_CLIENT_ID)."
+      "Google TV OAuth Client ID or required client secret is missing or invalid. Configure YOUTUBE_OAUTH_CLIENT_ID and YOUTUBE_OAUTH_CLIENT_SECRET for a 'TVs and Limited Input devices' client in the build environment."
   ) : AuthError("Invalid OAuth Configuration", detail, isRecoverable = false)
 
   class UnsupportedAuthorizationGrant(
