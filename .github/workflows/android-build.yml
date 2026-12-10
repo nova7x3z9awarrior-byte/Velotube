@@ -33,6 +33,20 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
+      - name: Prepare optional OAuth and YouTube API configuration
+        env:
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          if [ -n "$YOUTUBE_OAUTH_CLIENT_ID" ] || [ -n "$YOUTUBE_OAUTH_CLIENT_SECRET" ] || [ -n "$YOUTUBE_API_KEY" ]; then
+            {
+              printf 'YOUTUBE_OAUTH_CLIENT_ID=%s\\n' "$YOUTUBE_OAUTH_CLIENT_ID"
+              printf 'YOUTUBE_OAUTH_CLIENT_SECRET=%s\\n' "$YOUTUBE_OAUTH_CLIENT_SECRET"
+              printf 'YOUTUBE_API_KEY=%s\\n' "$YOUTUBE_API_KEY"
+            } > .env
+          fi
+
       - name: Verify toolchain and wrapper
         run: |
           java --version
