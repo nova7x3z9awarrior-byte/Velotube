@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">VeloTube</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_shorts">Shorts</string>
+    <string name="nav_music">Music</string>
+    <string name="nav_subscriptions">Subscriptions</string>
+    <string name="nav_downloads">Downloads</string>
+    <string name="search_hint">Search VeloTube</string>
+    <string name="sign_in_title">Sign in to YouTube</string>
+    <string name="sign_in_subtitle">Authorize securely using Google Device Code Flow — no embedded browser login required.</string>
+    <string name="copy_code">Copy Code</string>
+    <string name="open_browser">Open Browser</string>
+    <string name="cancel">Cancel</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="retry">Retry</string>
+    <string name="notifications_channel_videos_name">New Subscription Videos</string>
+    <string name="notifications_channel_videos_desc">Alerts when subscribed channels upload new videos</string>
+    <string name="notifications_channel_downloads_name">Media Downloads</string>
+    <string name="notifications_channel_downloads_desc">Download progress and completion alerts</string>
+</resources>
